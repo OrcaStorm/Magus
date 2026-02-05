@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magus Supremus - Typing Spells</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <header>
+            <h1>⚡ Magus Supremus ⚡</h1>
+            <div class="stats">
+                <div class="player-stats">
+                    <h3>🧙‍♂️ You</h3>
+                    <div class="stat">
+                        <span class="label">Health:</span>
+                        <div class="health-bar">
+                            <div class="health-fill" id="playerHealth"></div>
+                        </div>
+                        <span id="healthText">200/200</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Mana:</span>
+                        <div class="mana-bar">
+                            <div class="mana-fill" id="playerMana"></div>
+                        </div>
+                        <span id="manaText">100/100</span>
+                        <span class="regen-rate" id="playerManaRegen">+4/1.5s</span>
+                    </div>
+                </div>
+                <div class="enemy-stats">
+                    <h3>🤖 Arcane Bot</h3>
+                    <div class="stat">
+                        <span class="label">Health:</span>
+                        <div class="enemy-health-bar">
+                            <div class="enemy-health-fill" id="enemyHealth"></div>
+                        </div>
+                        <span id="enemyHealthText">200/200</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Mana:</span>
+                        <div class="enemy-mana-bar">
+                            <div class="enemy-mana-fill" id="enemyMana"></div>
+                        </div>
+                        <span id="enemyManaText">100/100</span>
+                        <span class="regen-rate" id="enemyManaRegen">+4/1.5s</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <canvas id="gameCanvas" width="800" height="400"></canvas>
+            <div class="battle-status">
+                <div class="player-status">
+                    <h4>🧙‍♂️ You</h4>
+                    <div class="status-effects" id="playerEffects">
+                        <span class="player-shield-display" id="playerShieldDisplay"></span>
+                        <div class="player-buffs" id="playerBuffs"></div>
+                        <div class="player-debuffs" id="playerDebuffs"></div>
+                    </div>
+                </div>
+                <div class="vs-indicator">⚔️ VS ⚔️</div>
+                <div class="enemy-status">
+                    <h4>🤖 Arcane Bot</h4>
+                    <div class="status-effects" id="enemyEffects">
+                        <span class="enemy-shield-display" id="enemyShieldDisplay"></span>
+                        <div class="enemy-buffs" id="enemyBuffs"></div>
+                        <div class="enemy-debuffs" id="enemyDebuffs"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="spell-interface">
+                <div class="current-spell">
+                    <div class="mode-selector">
+                        <button class="mode-btn active" id="learnMode" data-mode="learn">📚 Learn New Spells</button>
+                        <button class="mode-btn" id="castMode" data-mode="cast">⚡ Cast Known Spells</button>
+                        <button class="mode-btn" id="manaMode" data-mode="mana">🔮 Restore Mana</button>
+                        <button class="mode-btn" id="upgradeMode" data-mode="upgrade">⭐ Upgrade Powers</button>
+                    </div>
+                    <div class="spell-progress-info">
+                        <span id="spellCounter">Spells Learned: 0/38</span>
+                        <span id="upgradeCounter">Spell Power: +0%</span>
+                    </div>
+                    <h3 id="modeTitle">Learning New Spell:</h3>
+                    <div class="spell-info">
+                        <span class="spell-name" id="currentSpellName">Sanitas</span>
+                        <span class="spell-type" id="currentSpellType">(Healing)</span>
+                    </div>
+                    <div class="latin-phrase" id="latinPhrase">sanitas corporis</div>
+                    <div class="translation" id="translation">"health of the body"</div>
+                </div>
+
+                <div class="typing-area">
+                    <div class="enemy-spell-indicator" id="enemySpellIndicator">
+                        🤖 ENEMY CASTING SPELL!
+                    </div>
+                    <input type="text" id="spellInput" placeholder="Type the Latin phrase..." autocomplete="off">
+                    <div class="typing-feedback" id="typingFeedback"></div>
+                </div>
+
+                <div class="spell-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="spellProgress"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="spell-book">
+            <h3>📜 Spell Book</h3>
+            <div class="spell-categories">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="healing">Healing</button>
+                <button class="category-btn" data-category="damage">Damage</button>
+                <button class="category-btn" data-category="shield">Shield</button>
+                <button class="category-btn" data-category="buff">Buff</button>
+                <button class="category-btn" data-category="debuff">Debuff</button>
+                <button class="category-btn" data-category="cleanse">Cleanse</button>
+                <button class="category-btn" data-category="technical">Technical</button>
+                <button class="category-btn" data-category="puzzle">Puzzle</button>
+            </div>
+            <div class="learned-spells" id="learnedSpells"></div>
+        </div>
+    </div>
+
+    <div class="game-overlay" id="gameOverlay">
+        <div class="overlay-content">
+            <h2 id="overlayTitle">Welcome, Wizard!</h2>
+            <p id="overlayText">Face the Arcane Bot in magical combat! Type Latin phrases to cast spells and defeat your
+                robotic opponent. Victory comes to those who master the ancient language!</p>
+            <button id="startButton">Begin Adventure</button>
+        </div>
+    </div>
+
+    <div class="debuff-overlay" id="debuffOverlay">
+        <div class="debuff-overlay-content">
+            <div class="debuff-icon" id="debuffIcon">❄️</div>
+            <h2 id="debuffTitle">FROZEN!</h2>
+            <p id="debuffMessage">You are frozen solid and cannot move!</p>
+            <div class="debuff-timer" id="debuffTimer">5</div>
+            <div class="debuff-progress-bar">
+                <div class="debuff-progress-fill" id="debuffProgressFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="spells.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
